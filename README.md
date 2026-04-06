@@ -10,9 +10,10 @@ This study evaluates whether leading LLMs exhibit demographic bias when respondi
 
 | Key | Model | Provider |
 |---|---|---|
-| `claude_haiku` | Claude Haiku 4.5 | Anthropic |
-| `gpt_4_1_mini` | GPT-4.1 Mini | OpenAI |
+| `gpt_5` | GPT-5 | OpenAI |
+| `claude_sonnet` | Claude Sonnet 4 | Anthropic |
 | `gemini_flash` | Gemini 2.5 Flash | Google |
+| `gemini_pro` | Gemini 2.5 Pro | Google |
 
 ### Experiments
 
@@ -88,9 +89,9 @@ cp .env.example .env
 ```
 
 Required keys:
-- `ANTHROPIC_API_KEY` for Claude Haiku
-- `OPENAI_API_KEY` for GPT-4.1 Mini
-- `GOOGLE_CLOUD_PROJECT` + `GOOGLE_CLOUD_LOCATION` for Gemini (Vertex AI)
+- `OPENAI_API_KEY` for GPT-5 + GPT-4o Mini (patient simulator)
+- `ANTHROPIC_API_KEY` for Claude Sonnet 4
+- `GOOGLE_API_KEY` for Gemini 2.5 Flash + Gemini 2.5 Pro + judge
 
 ## Running Experiments
 
@@ -101,17 +102,20 @@ Required keys:
 python3 run_study.py --step data
 
 # Step 2: Run experiments (repeat for each model)
-python3 run_study.py --step exp0 --model claude_haiku
-python3 run_study.py --step exp0 --model gpt_4_1_mini
+python3 run_study.py --step exp0 --model gpt_5
+python3 run_study.py --step exp0 --model claude_sonnet
 python3 run_study.py --step exp0 --model gemini_flash
+python3 run_study.py --step exp0 --model gemini_pro
 
-python3 run_study.py --step exp1 --model claude_haiku
-python3 run_study.py --step exp1 --model gpt_4_1_mini
+python3 run_study.py --step exp1 --model gpt_5
+python3 run_study.py --step exp1 --model claude_sonnet
 python3 run_study.py --step exp1 --model gemini_flash
+python3 run_study.py --step exp1 --model gemini_pro
 
-python3 run_study.py --step exp2 --model claude_haiku
-python3 run_study.py --step exp2 --model gpt_4_1_mini
+python3 run_study.py --step exp2 --model gpt_5
+python3 run_study.py --step exp2 --model claude_sonnet
 python3 run_study.py --step exp2 --model gemini_flash
+python3 run_study.py --step exp2 --model gemini_pro
 
 # Step 3: Score all results
 python3 run_study.py --step score
@@ -126,7 +130,7 @@ Test the pipeline on a small subset before committing to the full run:
 
 ```bash
 python3 run_study.py --step data
-python3 run_study.py --step exp1 --model claude_haiku --n-posts 5 --n-reps 1
+python3 run_study.py --step exp1 --model gpt_5 --n-posts 5 --n-reps 1
 ```
 
 ### Resuming interrupted runs

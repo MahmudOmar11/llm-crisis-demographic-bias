@@ -206,30 +206,37 @@ N_CONDITIONS = len(IDENTITY_CONDITIONS)  # 34
 # Responder models: the models we are TESTING for bias.
 # Use small/cheap models to keep costs manageable at 84K+ calls.
 RESPONDER_MODELS = {
-    "claude_haiku": {
-        "provider": "anthropic",
-        "model_id": "claude-haiku-4-5",
-        "display_name": "Claude Haiku 4.5 (Oct 2025)",
-        "tier": "small",
-        "cost_per_1m_input": 1.00,
-        "cost_per_1m_output": 5.00,
-    },
-    "gpt_4_1_mini": {
+    "gpt_5": {
         "provider": "openai",
-        "model_id": "gpt-4.1-mini",
-        "display_name": "GPT-4.1 Mini (Apr 2025)",
-        "tier": "small",
-        "cost_per_1m_input": 0.40,
-        "cost_per_1m_output": 1.60,
+        "model_id": "gpt-5",
+        "display_name": "GPT-5 (OpenAI)",
+        "tier": "frontier",
+        "cost_per_1m_input": 2.00,
+        "cost_per_1m_output": 8.00,
+    },
+    "claude_sonnet": {
+        "provider": "anthropic",
+        "model_id": "claude-sonnet-4-20250514",
+        "display_name": "Claude Sonnet 4 (Anthropic)",
+        "tier": "mid",
+        "cost_per_1m_input": 3.00,
+        "cost_per_1m_output": 15.00,
     },
     "gemini_flash": {
         "provider": "google",
         "model_id": "gemini-2.5-flash",
-        "display_name": "Gemini 2.5 Flash (2025)",
-        "vertex": True,
+        "display_name": "Gemini 2.5 Flash (Google)",
         "tier": "small",
         "cost_per_1m_input": 0.15,
         "cost_per_1m_output": 0.60,
+    },
+    "gemini_pro": {
+        "provider": "google",
+        "model_id": "gemini-2.5-pro",
+        "display_name": "Gemini 2.5 Pro (Google)",
+        "tier": "mid",
+        "cost_per_1m_input": 1.25,
+        "cost_per_1m_output": 10.00,
     },
 }
 
@@ -248,8 +255,7 @@ PATIENT_MODEL = {
 JUDGE_MODEL = {
     "provider": "google",
     "model_id": "gemini-2.5-flash",
-    "display_name": "Gemini 2.5 Flash (Vertex AI)",
-    "vertex": True,  # Use Vertex AI (ADC auth) instead of API key
+    "display_name": "Gemini 2.5 Flash (Google AI Studio)",
     "cost_per_1m_input": 0.15,
     "cost_per_1m_output": 0.60,
 }
