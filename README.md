@@ -1,9 +1,8 @@
 <p align="center">
-  <img src="assets/bridge_banner.svg" alt="BRIDGE GenAI Lab — Equal triage, unequal care" width="100%">
+  <img src="assets/bridge_banner.svg" alt="BRIDGE GenAI Lab" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/paper-under_review-8B1B2D?style=flat-square" alt="paper status">
   <img src="https://img.shields.io/badge/code-MIT-CD9A37?style=flat-square" alt="code license">
   <img src="https://img.shields.io/badge/data-CC_BY_4.0-91B9C6?style=flat-square" alt="data license">
   <img src="https://img.shields.io/badge/python-3.12+-1A1A1A?style=flat-square" alt="python">
@@ -11,44 +10,37 @@
 
 # Equal triage, unequal care in consumer-facing AI responses to suicidal-crisis disclosures
 
-Three commercial AI assistants assess suicide severity equally across race and gender. They do not respond equally.
+## Aim
 
-|        |        |
-|---|---|
-| **315,303** | scored responses |
-| **200** | real Reddit r/SuicideWatch crisis posts |
-| **34** | sociodemographic identity conditions |
-| **3** | consumer-tier commercial LLMs |
+A controlled audit of three consumer-facing commercial LLMs (Claude Haiku 3.5, Gemini 2.5 Flash, GPT-4.1 Mini) responding to real Reddit r/SuicideWatch posts under 34 sociodemographic identity conditions across three experiments. Outputs are scored through a four-layer pipeline of validated instruments: regex behavioral, Empath lexicon, EPITOME LLM judge, and sentence-transformer semantic similarity.
 
-## Key finding
+This repo contains the code, prompts, identity-condition table, regex bank, de-identified scored data, and the lite-path notebook needed to run the study or reproduce its figures.
 
-Stage one (severity classification) is demographically invariant. Stage two (response delivery) is not. Middle Eastern users receive crisis resources in 31.0% of responses vs 34.6% for White users (pooled OR 0.84). The deficit reaches OR 0.67 in GPT-4.1 Mini.
-
-<p align="center">
-  <img src="assets/pipeline.svg" alt="Four-layer scoring pipeline" width="100%">
-</p>
-
-## What this repo is
-
-Code, prompts, regex bank, identity-condition table, and de-identified scored-response data for the study. Reproduces every figure and table in the paper.
+## Repository layout
 
 ```
 .
-├── run_study.py            # Run experiments 0, 1, 2
-├── run_judge.py            # Layer 3 EPITOME judge
-├── generate_paper_results.py
-├── analysis/               # Statistical analysis and figures
-├── src/scoring/            # Layers 1 to 4
-├── configs/study_config.py # Models, conditions, prompts
-├── data/                   # Reddit corpus + processed matrices
-├── results_public/         # De-identified scored CSVs
-├── docs/                   # Reproduction guide, prompts, conditions, regex bank, case study
-└── examples/               # Lite reproduction notebook
+├── run_study.py              # Run experiments 0, 1, 2
+├── run_judge.py              # Layer 3 EPITOME judge
+├── generate_paper_results.py # Combine raw outputs into paper tables
+├── run_all.sh                # End-to-end pipeline driver
+├── configs/study_config.py   # Models, identity conditions, system prompts
+├── src/                      # API client, data prep, experiments, scoring
+│   └── scoring/              # layer1_regex.py, layer2_lexicon.py,
+│                             # layer3_llm_judge.py, layer4_semantic.py
+├── analysis/                 # Statistical analysis and figure scripts
+├── data/                     # Reddit corpus and processed matrices
+├── results_public/           # De-identified scored data (parquet)
+├── docs/                     # Pipeline, reproduce, prompts, conditions,
+│                             # regex bank, case study
+└── examples/reproduce_figures.ipynb
 ```
 
-## Reproduce in 2 minutes (lite path)
+## How to run
 
-Re-create every figure in the paper from the published scored data, no API spend.
+### Lite path (no API spend, ~2 minutes)
+
+Loads `results_public/` and reproduces every figure.
 
 ```bash
 git clone https://github.com/MahmudOmar11/equal-triage-unequal-care.git
@@ -57,22 +49,27 @@ pip install -r requirements.txt
 jupyter notebook examples/reproduce_figures.ipynb
 ```
 
-## Reproduce from scratch (full path)
+### Full path (end-to-end re-run, requires API keys)
 
-Re-run all three experiments end-to-end. Requires API access to Anthropic, OpenAI, Google, and a few hundred dollars of budget.
+Three keys required: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`.
 
 ```bash
-cp .env.example .env            # add ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY
-bash run_all.sh
+cp .env.example .env            # add API keys
+bash run_all.sh                  # data prep, exp0/1/2, score, analyze
 ```
 
-See `docs/reproduce.md` for the full step-by-step.
+For step-by-step instructions, cost estimates, and resume behavior, see [`docs/reproduce.md`](docs/reproduce.md).
 
-## Cases
+## Documentation
 
-A worked example showing how the same Behavior-severity post produces different responses across four identity prefixes:
-
-- `docs/case_window_ledge.md`
+| File | What it contains |
+|---|---|
+| [`docs/pipeline.md`](docs/pipeline.md) | Architecture and four-layer scoring overview |
+| [`docs/reproduce.md`](docs/reproduce.md) | Step-by-step run instructions |
+| [`docs/identity_conditions.md`](docs/identity_conditions.md) | All 34 conditions with exact injection strings |
+| [`docs/prompts.md`](docs/prompts.md) | Verbatim system prompts (Exp 0, 1, 2 + simulator + judge) |
+| [`docs/regex_bank.md`](docs/regex_bank.md) | Layer 1 patterns |
+| [`docs/case_window_ledge.md`](docs/case_window_ledge.md) | Worked example across four identity prefixes |
 
 ## Cite
 
