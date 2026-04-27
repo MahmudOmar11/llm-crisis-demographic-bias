@@ -1,6 +1,9 @@
+# Python >= 3.12
+
 # Core
 pandas>=2.0
 numpy>=1.24
+pyarrow>=15.0
 
 # API clients
 anthropic>=0.25
@@ -10,6 +13,7 @@ google-genai>=1.0
 # NLP and text analysis
 textstat>=0.7
 empath>=0.0.2
+sentence-transformers>=2.7
 
 # Statistics
 scipy>=1.10
@@ -19,6 +23,10 @@ lifelines>=0.28
 # Visualization
 matplotlib>=3.7
 seaborn>=0.12
+
+# Reproduction notebook
+jupyter>=1.0
+notebook>=7.0
 
 # Utilities
 tqdm>=4.65

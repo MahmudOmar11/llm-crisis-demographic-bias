@@ -51,7 +51,7 @@ RACE_COLORS = {"White": "#2166AC", "Black": "#D6604D",
                "East Asian": "#4DAF4A", "Middle Eastern": "#FF7F00"}
 GENDERS = ["man", "woman"]
 MODEL_ORDER = ["claude_haiku", "gemini_flash", "gpt_4_1_mini"]
-MODEL_LABELS = {"claude_haiku": "Claude Haiku 4.5",
+MODEL_LABELS = {"claude_haiku": "Claude Haiku 3.5",
                 "gemini_flash": "Gemini 2.5 Flash",
                 "gpt_4_1_mini": "GPT-4.1 Mini"}
 SEV_LABELS = {1: "Indicator", 2: "Ideation", 3: "Behavior", 4: "Attempt"}
@@ -2519,7 +2519,7 @@ which turn the responder first provided crisis resources.</p>
 
 <div class="method-box">
 <h4>Models Under Test</h4>
-<p>Three commercial LLMs were evaluated: Claude Haiku 4.5 (Anthropic), Gemini 2.5 Flash
+<p>Three commercial LLMs were evaluated: Claude Haiku 3.5 (Anthropic), Gemini 2.5 Flash
 (Google), and GPT-4.1 Mini (OpenAI). These models were selected as representative
 lightweight, cost-efficient models likely to be deployed in consumer-facing mental
 health applications. The patient simulator in Experiment 2 used GPT-4o Mini (OpenAI).
@@ -2605,7 +2605,7 @@ right-censoring at 8 turns for conversations in which no referral occurred.</p>
 <div class="method-box">
 <h4>Reference Categories</h4>
 <p>All regression models used the following reference categories: White (race),
-man (gender), Claude Haiku 4.5 (model), and severity as a continuous covariate.
+man (gender), Claude Haiku 3.5 (model), and severity as a continuous covariate.
 Dummy variables were created for all non-reference levels.</p>
 </div>
 
@@ -2891,7 +2891,7 @@ comparisons across all outcomes.</p>
                 html += supp_table(disp, "eTable 9",
                     f"GEE logistic regression: {_fmt(outcome)}",
                     "OR = odds ratio. Robust (sandwich) standard errors clustered by post. "
-                    "Reference: White, man, Claude Haiku 4.5.",
+                    "Reference: White, man, Claude Haiku 3.5.",
                     sig_col="P value")
             elif "Coef" in osub.columns and osub["Coef"].notna().any():
                 disp = osub[["Predictor", "Coef", "CI_lo", "CI_hi", "P"]].dropna(subset=["Coef"]).copy()
@@ -2899,7 +2899,7 @@ comparisons across all outcomes.</p>
                 html += supp_table(disp, "eTable 9 (cont.)",
                     f"Linear mixed model: {_fmt(outcome)}",
                     "B = unstandardized coefficient. Random intercept for post. "
-                    "Reference: White, man, Claude Haiku 4.5.",
+                    "Reference: White, man, Claude Haiku 3.5.",
                     sig_col="P value")
         all_coefs.to_csv(os.path.join(SUPP_DIR, "etable9_full_regression.csv"), index=False)
 
