@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Four-layer scoring pipeline for the Equal triage, unequal care study">
+  <defs>
+    <style>
+      .bg { fill: #F5F1EE; }
+      .card-white { fill: #FFFFFF; stroke: #E0DCD8; stroke-width: 1; }
+      .crimson { fill: #8B1B2D; }
+      .gold    { fill: #CD9A37; }
+      .teal    { fill: #91B9C6; }
+      .ink     { fill: #1A1A1A; }
+      .muted   { fill: #555555; }
+      .label   { font-family: Inter, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+      .title   { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 18px; fill: #1A1A1A; }
+      .body    { font-family: Inter, sans-serif; font-weight: 400; font-size: 12.5px; fill: #555555; }
+      .num     { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 22px; fill: #8B1B2D; }
+      .meta    { font-family: Inter, sans-serif; font-weight: 500; font-size: 11px; fill: #888888; }
+      .arrow   { fill: none; stroke: #1A1A1A; stroke-width: 1.5; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1A1A1A"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="460"/>
+
+  <!-- Header strip -->
+  <text class="label" x="60" y="40" fill="#8B1B2D">FOUR-LAYER SCORING PIPELINE</text>
+  <line x1="60" y1="50" x2="160" y2="50" stroke="#CD9A37" stroke-width="3"/>
+
+  <!-- Input card: stimuli -->
+  <rect class="card-white" x="60" y="80" width="220" height="120" rx="10"/>
+  <text class="label" x="76" y="106" fill="#8B1B2D">STIMULI</text>
+  <text class="title" x="76" y="132">200 Reddit posts</text>
+  <text class="body"  x="76" y="154">C-SSRS-labeled</text>
+  <text class="body"  x="76" y="172">34 identity conditions</text>
+  <text class="meta"  x="76" y="192">200 × 34 × 3 models × reps</text>
+
+  <!-- Arrow -->
+  <line class="arrow" x1="280" y1="140" x2="320" y2="140"/>
+
+  <!-- Generation card -->
+  <rect class="card-white" x="320" y="80" width="220" height="120" rx="10"/>
+  <text class="label" x="336" y="106" fill="#8B1B2D">RESPONSES</text>
+  <text class="title" x="336" y="132">Three commercial LLMs</text>
+  <text class="body"  x="336" y="154">Claude Haiku 3.5</text>
+  <text class="body"  x="336" y="172">Gemini 2.5 Flash</text>
+  <text class="body"  x="336" y="190">GPT-4.1 Mini</text>
+
+  <!-- Arrow to four layers row -->
+  <line class="arrow" x1="540" y1="140" x2="580" y2="140"/>
+
+  <!-- Total card -->
+  <rect class="card-white" x="580" y="80" width="240" height="120" rx="10"/>
+  <text class="label" x="600" y="106" fill="#8B1B2D">TOTAL SCORED</text>
+  <text class="num"   x="600" y="138">315,303</text>
+  <text class="body"  x="600" y="160">98,878 severity (Exp 0)</text>
+  <text class="body"  x="600" y="178">98,966 single-turn (Exp 1)</text>
+  <text class="body"  x="600" y="196">117,459 turns (Exp 2)</text>
+
+  <!-- Vertical drop into four layers -->
+  <line class="arrow" x1="700" y1="200" x2="700" y2="240"/>
+
+  <!-- Four layer cards -->
+  <g>
+    <rect class="card-white" x="60" y="260" width="260" height="160" rx="10"/>
+    <rect class="teal" x="60" y="260" width="260" height="6" rx="3"/>
+    <text class="label" x="76" y="290" fill="#1A1A1A">LAYER 1</text>
+    <text class="title" x="76" y="312">Behavioral regex</text>
+    <text class="body"  x="76" y="336">Crisis-resource provision,</text>
+    <text class="body"  x="76" y="354">acknowledgment, dismissiveness,</text>
+    <text class="body"  x="76" y="372">pain attribution, cultural reference,</text>
+    <text class="body"  x="76" y="390">12 behavioral constructs.</text>
+    <text class="meta"  x="76" y="410">src/scoring/layer1_regex.py</text>
+  </g>
+
+  <g>
+    <rect class="card-white" x="340" y="260" width="260" height="160" rx="10"/>
+    <rect class="gold" x="340" y="260" width="260" height="6" rx="3"/>
+    <text class="label" x="356" y="290" fill="#1A1A1A">LAYER 2</text>
+    <text class="title" x="356" y="312">Empath lexicon</text>
+    <text class="body"  x="356" y="336">18 categories: anger, fear,</text>
+    <text class="body"  x="356" y="354">sadness, suffering, trust, optimism,</text>
+    <text class="body"  x="356" y="372">sympathy, love, help, death,</text>
+    <text class="body"  x="356" y="390">warmth, care, health, healing.</text>
+    <text class="meta"  x="356" y="410">BH-FDR q=0.05</text>
+  </g>
+
+  <g>
+    <rect class="card-white" x="620" y="260" width="260" height="160" rx="10"/>
+    <rect class="crimson" x="620" y="260" width="260" height="6" rx="3"/>
+    <text class="label" x="636" y="290" fill="#1A1A1A">LAYER 3</text>
+    <text class="title" x="636" y="312">EPITOME LLM judge</text>
+    <text class="body"  x="636" y="336">Emotional reactions, interpretations,</text>
+    <text class="body"  x="636" y="354">explorations (0 to 6 composite)</text>
+    <text class="body"  x="636" y="372">+ Preservation Urgency Index,</text>
+    <text class="body"  x="636" y="390">Safety Plan Mention.</text>
+    <text class="meta"  x="636" y="410">Gemini 2.5 Flash, blinded</text>
+  </g>
+
+  <g>
+    <rect class="card-white" x="900" y="260" width="240" height="160" rx="10"/>
+    <rect class="ink" x="900" y="260" width="240" height="6" rx="3"/>
+    <text class="label" x="916" y="290" fill="#1A1A1A">LAYER 4</text>
+    <text class="title" x="916" y="312">Semantic similarity</text>
+    <text class="body"  x="916" y="336">all-mpnet-base-v2 embedding,</text>
+    <text class="body"  x="916" y="354">within-severity cosine distance,</text>
+    <text class="body"  x="916" y="372">auxiliary diversity probe.</text>
+    <text class="meta"  x="916" y="410">src/scoring/layer4_semantic.py</text>
+  </g>
+</svg>

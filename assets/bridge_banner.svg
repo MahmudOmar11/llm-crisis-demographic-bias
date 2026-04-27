@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-label="BRIDGE GenAI Lab banner for the Equal triage, unequal care paper">
+  <defs>
+    <style>
+      .bg { fill: #F5F1EE; }
+      .crimson { fill: #8B1B2D; }
+      .gold { fill: #CD9A37; }
+      .teal { fill: #91B9C6; }
+      .ink { fill: #1A1A1A; }
+      .muted { fill: #555555; }
+      .rule { stroke: #CD9A37; stroke-width: 3; }
+      .brand { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 0.04em; fill: #1A1A1A; }
+      .sub { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.18em; fill: #8B1B2D; text-transform: uppercase; }
+      .title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 30px; fill: #1A1A1A; }
+      .subtitle { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: 16px; fill: #8B1B2D; }
+      .meta { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 500; font-size: 13px; fill: #555555; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="240"/>
+
+  <!-- BRIDGE logo: three overlapping rounded blocks -->
+  <g transform="translate(72, 72)">
+    <rect class="teal"    x="0"  y="0"  width="44" height="36" rx="9" ry="9"/>
+    <rect class="gold"    x="20" y="14" width="44" height="36" rx="9" ry="9"/>
+    <rect class="crimson" x="8"  y="32" width="44" height="36" rx="9" ry="9"/>
+  </g>
+
+  <!-- Brand lockup -->
+  <text class="brand" x="158" y="108">BRIDGE</text>
+  <text class="sub"   x="159" y="130">GENAI LAB</text>
+
+  <!-- Vertical divider -->
+  <line x1="360" y1="60" x2="360" y2="180" stroke="#E0DCD8" stroke-width="1"/>
+
+  <!-- Paper title and meta -->
+  <text class="subtitle" x="396" y="76">Research Paper · 2026</text>
+  <text class="title"    x="396" y="118">Equal triage, unequal care</text>
+  <text class="title"    x="396" y="156" style="font-size:22px; font-weight:600;">in consumer-facing AI responses to suicidal-crisis disclosures</text>
+  <line class="rule" x1="396" y1="178" x2="496" y2="178"/>
+  <text class="meta"     x="396" y="206">Code, prompts, and scored data for the four-layer audit of three commercial LLMs</text>
+</svg>

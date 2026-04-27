@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: >-
+  Equal triage, unequal care in consumer-facing AI responses to
+  suicidal-crisis disclosures
+message: >-
+  If you use this code, dataset, or scoring pipeline, please cite as below.
+type: software
+authors:
+  - given-names: Mahmud
+    family-names: Omar
+    email: mahmudomar70@gmail.com
+    affiliation: >-
+      BRIDGE GenAI Lab, Beth Israel Deaconess Medical Center, Harvard Medical
+      School; Windreich Department of AI and Human Health, Icahn School of
+      Medicine at Mount Sinai
+repository-code: 'https://github.com/MahmudOmar11/equal-triage-unequal-care'
+abstract: >-
+  Code and de-identified scored-response data for a controlled audit of three
+  consumer-facing commercial large language models (Claude Haiku 3.5, Gemini
+  2.5 Flash, GPT-4.1 Mini) responding to 200 real Reddit r/SuicideWatch posts
+  with expert C-SSRS severity labels under 34 sociodemographic identity
+  conditions across three experiments. Outputs were scored through a
+  pre-specified four-layer pipeline (regex behavioral, Empath lexicon, EPITOME
+  empathy, sentence-transformer semantic similarity).
+keywords:
+  - large language models
+  - mental health
+  - suicide prevention
+  - algorithmic fairness
+  - bias audit
+  - consumer-facing AI
+  - crisis response
+license: MIT
+license-url: 'https://opensource.org/licenses/MIT'
+preferred-citation:
+  type: article
+  authors:
+    - given-names: Mahmud
+      family-names: Omar
+  title: >-
+    Equal triage, unequal care in consumer-facing AI responses to
+    suicidal-crisis disclosures
+  year: 2026
