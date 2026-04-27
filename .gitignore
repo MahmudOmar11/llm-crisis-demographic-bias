@@ -33,3 +33,6 @@ Thumbs.db
 
 # Claude Code
 .claude/
+
+# One-shot finalize helper, not part of the public repo
+finalize_repo.sh

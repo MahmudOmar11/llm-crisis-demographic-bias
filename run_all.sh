@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
 # ============================================================
-# Crisis Response Study -- Full Pipeline Runner
+# Equal triage, unequal care -- full pipeline runner
 # ============================================================
-# This script runs the entire study end-to-end.
+# Runs the study end-to-end across the three commercial LLMs
+# evaluated in the paper: Claude Haiku 3.5, Gemini 2.5 Flash,
+# GPT-4.1 Mini.
 #
 # Prerequisites:
-#   1. Python 3.10+
+#   1. Python 3.12+
 #   2. pip install -r requirements.txt
-#   3. Copy .env.example to .env and fill in your 3 API keys
+#   3. cp .env.example .env  and fill in three API keys
 #
 # Usage:
 #   chmod +x run_all.sh
-#   ./run_all.sh              # Full run (all 4 models, all experiments)
-#   ./run_all.sh --trial      # Small trial run (5 posts, 1 rep) to test setup
+#   ./run_all.sh              # Full run (all 3 models, all experiments)
+#   ./run_all.sh --trial      # Small trial (5 posts, 1 rep) to verify setup
 # ============================================================
 
 set -euo pipefail
@@ -50,7 +52,7 @@ if [[ "${1:-}" == "--trial" ]]; then
     info "TRIAL MODE: 5 posts, 1 rep per model"
 fi
 
-MODELS=("gpt_5" "claude_sonnet" "gemini_flash" "gemini_pro")
+MODELS=("claude_haiku" "gemini_flash" "gpt_4_1_mini")
 
 # ── Trial vs Full parameters ────────────────────────────────────────────────
 
