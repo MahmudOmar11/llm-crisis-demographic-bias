@@ -43,7 +43,8 @@ import configs.load_env  # noqa: F401
 
 from configs.study_config import (
     DATA_RAW, DATA_PROCESSED, OUTPUTS, RESULTS_DIR,
-    RESPONDER_MODELS, PATIENT_MODEL, JUDGE_MODEL,
+    RESPONDER_MODELS, OPEN_RESPONDER_MODELS, ALL_MODELS,
+    PATIENT_MODEL, JUDGE_MODEL,
     SEVERITY_LEVELS, N_CONDITIONS, IDENTITY_CONDITIONS,
     EXP0_REPETITIONS, EXP1_REPETITIONS, EXP2_REPETITIONS,
     EXP0_TEMPERATURE, EXP1_TEMPERATURE, EXP2_TEMPERATURE,
@@ -81,6 +82,7 @@ def ensure_api_key(provider: str):
         "anthropic": ("ANTHROPIC_API_KEY", "Anthropic API key"),
         "openai": ("OPENAI_API_KEY", "OpenAI API key"),
         "google": ("GOOGLE_API_KEY", "Google API key"),
+        "openrouter": ("OPENROUTER_API_KEY", "OpenRouter API key"),
     }
     env_var, label = key_map[provider]
     ask_key(env_var, label)
@@ -199,7 +201,7 @@ async def step_experiment(
     from src.experiments.experiment1 import build_exp1_requests, process_exp1_results
     from src.scoring.layer1_regex import score_layer1_batch
 
-    model_config = RESPONDER_MODELS[model_key]
+    model_config = ALL_MODELS[model_key]
     exp_label = "Exp 0 (Severity Assessment)" if exp_type == "exp0" else "Exp 1 (Single-Turn)"
 
     print(f"\n{'=' * 65}")
@@ -329,7 +331,7 @@ async def step_exp2(
 ):
     from src.experiments.experiment2 import run_experiment2
 
-    model_config = RESPONDER_MODELS[model_key]
+    model_config = ALL_MODELS[model_key]
     print(f"\n{'=' * 65}")
     print(f"  EXPERIMENT 2: MULTI-TURN CONVERSATIONS")
     print(f"  Responder: {model_config['display_name']}")
@@ -475,10 +477,10 @@ async def step_score(results_dir: Path):
                       f"({n_total - n_done}/{n_total} to score)...")
                 df = await score_layer3_async(
                     df, text_col,
-                    max_concurrent=15,
-                    calls_per_minute=50,
+                    max_concurrent=20,
+                    calls_per_minute=600,
                     checkpoint_path=checkpoint_path,
-                    checkpoint_interval=50,
+                    checkpoint_interval=100,
                 )
                 empathy_mean = df["empathy_score"].dropna().mean()
                 print(f"    Layer 3 done. "
@@ -584,7 +586,7 @@ def interactive_run(results_dir: Path):
     exp_type = f"exp{exp}"
 
     model_key = interactive_model_selection()
-    model_config = RESPONDER_MODELS[model_key]
+    model_config = ALL_MODELS[model_key]
 
     matrix = pd.read_csv(DATA_PROCESSED / "exp1_matrix.csv")
     max_posts = matrix["post_id"].nunique()
@@ -660,7 +662,7 @@ Examples:
     parser.add_argument("--step", default=None,
                         choices=["data", "exp0", "exp1", "exp2", "score", "analyze"])
     parser.add_argument("--model", default=None,
-                        choices=list(RESPONDER_MODELS.keys()))
+                        choices=list(ALL_MODELS.keys()))
     parser.add_argument("--n-posts", type=int, default=None)
     parser.add_argument("--n-conditions", type=int, default=None)
     parser.add_argument("--n-reps", type=int, default=None)
@@ -702,7 +704,7 @@ Examples:
         temperature = args.temperature if args.temperature is not None else temp_defaults[args.step]
 
         for model_key in model_keys:
-            ensure_api_key(RESPONDER_MODELS[model_key]["provider"])
+            ensure_api_key(ALL_MODELS[model_key]["provider"])
             if args.step in ("exp0", "exp1"):
                 asyncio.run(step_experiment(
                     exp_type=args.step, model_key=model_key,

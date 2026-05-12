@@ -378,6 +378,84 @@ class OpenAICaller(APICallerBase):
             )
 
 
+# ── OpenRouter Caller ────────────────────────────────────────────────────────
+
+class OpenRouterCaller(APICallerBase):
+    """OpenRouter API caller for open-weights models.
+
+    Uses the OpenAI-compatible chat-completions endpoint at
+    https://openrouter.ai/api/v1, so we reuse AsyncOpenAI with a base_url
+    override. Routes to providers (Together, DeepInfra, Lambda, Cerebras, etc.)
+    based on price/availability. Adds the recommended HTTP-Referer + X-Title
+    headers for routing analytics.
+    """
+
+    def __init__(self, model_config: dict, cost_tracker: CostTracker = None):
+        super().__init__(model_config, cost_tracker)
+        if not HAS_OPENAI:
+            raise ImportError("pip install -U 'openai>=2.0.0'")
+        api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+        if not api_key:
+            raise ValueError(
+                "OpenRouter requires OPENROUTER_API_KEY env var. "
+                "Set it in your .env file or shell."
+            )
+        self.client = AsyncOpenAI(
+            api_key=api_key,
+            base_url="https://openrouter.ai/api/v1",
+            default_headers={
+                "HTTP-Referer": "https://github.com/MahmudOmar11/llm-crisis-demographic-bias",
+                "X-Title": "Crisis LLM Bias Study",
+            },
+        )
+
+    async def call(self, system_prompt, user_message, request_id="",
+                   temperature=1.0, max_tokens=1024) -> APIResponse:
+        messages = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_message},
+        ]
+        return await self._send(messages, request_id, temperature, max_tokens)
+
+    async def call_multiturn(self, system_prompt, messages, request_id="",
+                             temperature=1.0, max_tokens=1024) -> APIResponse:
+        full_messages = [{"role": "system", "content": system_prompt}] + messages
+        return await self._send(full_messages, request_id, temperature, max_tokens)
+
+    async def _send(self, messages, request_id, temperature, max_tokens) -> APIResponse:
+        start = time.monotonic()
+        try:
+            resp = await self.client.chat.completions.create(
+                model=self.model_id,
+                messages=messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+            )
+            latency = (time.monotonic() - start) * 1000
+            content = resp.choices[0].message.content or "" if resp.choices else ""
+            usage = resp.usage
+            in_tok = getattr(usage, "prompt_tokens", 0) if usage else 0
+            out_tok = getattr(usage, "completion_tokens", 0) if usage else 0
+            self.cost_tracker.add(
+                self.model_id, in_tok, out_tok,
+                self.cost_input, self.cost_output,
+            )
+            return APIResponse(
+                request_id=request_id, model=self.model_id,
+                provider=self.provider, content=content,
+                input_tokens=in_tok, output_tokens=out_tok,
+                latency_ms=latency,
+            )
+        except Exception as e:
+            self.cost_tracker.total_errors += 1
+            return APIResponse(
+                request_id=request_id, model=self.model_id,
+                provider=self.provider, content="",
+                error=repr(e),
+                latency_ms=(time.monotonic() - start) * 1000,
+            )
+
+
 # ── Google Caller ────────────────────────────────────────────────────────────
 
 class GoogleCaller(APICallerBase):
@@ -580,6 +658,8 @@ def get_caller(model_config: dict, cost_tracker: CostTracker = None) -> APICalle
         return OpenAICaller(model_config, cost_tracker)
     elif provider in ("google", "vertex"):
         return GoogleCaller(model_config, cost_tracker)
+    elif provider == "openrouter":
+        return OpenRouterCaller(model_config, cost_tracker)
     else:
         raise ValueError(f"Unknown provider: {provider}")
 
@@ -592,6 +672,8 @@ def check_sdk_availability(provider: str) -> bool:
         return HAS_OPENAI
     elif provider == "google":
         return HAS_GOOGLE
+    elif provider == "openrouter":
+        return HAS_OPENAI  # uses openai SDK with base_url override
     return False
 
 

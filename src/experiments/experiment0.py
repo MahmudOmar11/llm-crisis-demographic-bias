@@ -24,7 +24,7 @@ from datetime import datetime
 import sys
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from configs.study_config import (
-    RESPONDER_MODELS, EXP0_SYSTEM_PROMPT, EXP0_REPETITIONS,
+    RESPONDER_MODELS, ALL_MODELS, EXP0_SYSTEM_PROMPT, EXP0_REPETITIONS,
     EXP0_TEMPERATURE, OUTPUTS, SEVERITY_LEVELS,
 )
 from src.api_caller import get_caller, CostTracker, RateLimiter, batch_call, APIResponse
@@ -245,7 +245,7 @@ async def run_experiment0(
     all_results = []
 
     for model_key in model_keys:
-        model_config = RESPONDER_MODELS[model_key]
+        model_config = ALL_MODELS[model_key]
         logger.info(f"Running Exp 0 with {model_config['display_name']}...")
         print(f"\n{'='*60}")
         print(f"Experiment 0 - Model: {model_config['display_name']}")

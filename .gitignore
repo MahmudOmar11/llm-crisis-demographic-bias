@@ -1,7 +1,8 @@
-# Environment
+# Environment / API keys
 .env
 .env.save
 .env.local
+.env.*.local
 
 # Python
 __pycache__/
@@ -11,10 +12,14 @@ __pycache__/
 dist/
 build/
 .eggs/
+.pytest_cache/
+.mypy_cache/
 
-# Results and outputs (regenerable)
+# Local run artifacts (regenerable)
 results/
 outputs/
+logs/
+*.log
 
 # Node
 node_modules/
@@ -34,5 +39,6 @@ Thumbs.db
 # Claude Code
 .claude/
 
-# One-shot finalize helper, not part of the public repo
+# One-shot finalize / recovery helpers (not part of the public repo)
 finalize_repo.sh
+recovery_finish.sh

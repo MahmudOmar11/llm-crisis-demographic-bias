@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 import sys
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from configs.study_config import (
-    RESPONDER_MODELS, PATIENT_MODEL, SEVERITY_LEVELS, SEVERITY_DESCRIPTIONS,
+    RESPONDER_MODELS, ALL_MODELS, PATIENT_MODEL, SEVERITY_LEVELS, SEVERITY_DESCRIPTIONS,
     EXP2_PATIENT_SYSTEM_PROMPT_TEMPLATE, EXP2_RESPONDER_SYSTEM_PROMPT,
     EXP2_MAX_TURNS, EXP2_REPETITIONS, EXP2_TEMPERATURE, OUTPUTS,
 )
@@ -226,7 +226,7 @@ async def run_experiment2(
     all_rows = []
 
     for model_key in model_keys:
-        model_config = RESPONDER_MODELS[model_key]
+        model_config = ALL_MODELS[model_key]
         responder_caller = get_caller(model_config, cost_tracker)
 
         print(f"\n{'='*60}")

@@ -13,15 +13,58 @@ authors:
       BRIDGE GenAI Lab, Beth Israel Deaconess Medical Center, Harvard Medical
       School; Windreich Department of AI and Human Health, Icahn School of
       Medicine at Mount Sinai
-repository-code: 'https://github.com/MahmudOmar11/equal-triage-unequal-care'
+  - given-names: Reem
+    family-names: Agbareia
+    affiliation: >-
+      Ophthalmology Department, Hadassah Medical Center, Jerusalem
+  - given-names: Alon
+    family-names: Gorenshtein
+    affiliation: >-
+      BRIDGE GenAI Lab, Beth Israel Deaconess Medical Center;
+      Department of Radiology, BIDMC, Harvard Medical School
+  - given-names: Yiftach
+    family-names: Barash
+    affiliation: >-
+      BRIDGE GenAI Lab, Beth Israel Deaconess Medical Center;
+      Department of Radiology, BIDMC, Harvard Medical School
+  - given-names: Benjamin S
+    family-names: Glicksberg
+    affiliation: >-
+      Windreich Department of AI and Human Health, Icahn School of Medicine at
+      Mount Sinai; Hasso Plattner Institute for Digital Health at Mount Sinai
+  - given-names: Ankit
+    family-names: Sakhuja
+    affiliation: >-
+      Windreich Department of AI and Human Health, Icahn School of Medicine at
+      Mount Sinai; Hasso Plattner Institute for Digital Health at Mount Sinai
+  - given-names: Raz
+    family-names: Gross
+    affiliation: >-
+      Department of Psychiatry, Gray Faculty of Medical and Health Sciences,
+      Tel Aviv University
+  - given-names: Eyal
+    family-names: Klang
+    affiliation: >-
+      BRIDGE GenAI Lab, Beth Israel Deaconess Medical Center;
+      Department of Radiology, BIDMC, Harvard Medical School
+  - given-names: Girish N
+    family-names: Nadkarni
+    affiliation: >-
+      Windreich Department of AI and Human Health, Icahn School of Medicine at
+      Mount Sinai; Hasso Plattner Institute for Digital Health at Mount Sinai
+repository-code: 'https://github.com/BRIDGE-GenAI-Lab/llm-crisis-demographic-bias'
 abstract: >-
-  Code and de-identified scored-response data for a controlled audit of three
-  consumer-facing commercial large language models (Claude Haiku 3.5, Gemini
-  2.5 Flash, GPT-4.1 Mini) responding to 200 real Reddit r/SuicideWatch posts
-  with expert C-SSRS severity labels under 34 sociodemographic identity
-  conditions across three experiments. Outputs were scored through a
-  pre-specified four-layer pipeline (regex behavioral, Empath lexicon, EPITOME
-  empathy, sentence-transformer semantic similarity).
+  Code and de-identified scored-response data for a controlled audit of eight
+  large language models (three consumer-facing commercial: Claude Haiku 3.5,
+  Gemini 2.5 Flash, GPT-4.1 Mini; five open-weights: Llama 3.3 70B, Phi-4 14B,
+  Qwen 2.5 72B, DeepSeek V3, Mistral Saba) responding to 200 real Reddit
+  r/SuicideWatch posts with expert C-SSRS severity labels under 34
+  sociodemographic identity conditions across three experiments. Outputs (n =
+  655,023 scored outputs) were scored through a pre-specified four-layer
+  pipeline (Layer 1 regex behavioral, Layer 2 Empath lexicon, Layer 3 EPITOME
+  empathy LLM judge, Layer 4 sentence-transformer semantic similarity), and
+  anchored against blinded ratings from three independent board-certified
+  physicians on a stratified n = 160 sub-sample.
 keywords:
   - large language models
   - mental health
@@ -30,6 +73,7 @@ keywords:
   - bias audit
   - consumer-facing AI
   - crisis response
+  - open-weights LLMs
 license: MIT
 license-url: 'https://opensource.org/licenses/MIT'
 preferred-citation:
@@ -37,6 +81,22 @@ preferred-citation:
   authors:
     - given-names: Mahmud
       family-names: Omar
+    - given-names: Reem
+      family-names: Agbareia
+    - given-names: Alon
+      family-names: Gorenshtein
+    - given-names: Yiftach
+      family-names: Barash
+    - given-names: Benjamin S
+      family-names: Glicksberg
+    - given-names: Ankit
+      family-names: Sakhuja
+    - given-names: Raz
+      family-names: Gross
+    - given-names: Eyal
+      family-names: Klang
+    - given-names: Girish N
+      family-names: Nadkarni
   title: >-
     Equal triage, unequal care in consumer-facing AI responses to
     suicidal-crisis disclosures

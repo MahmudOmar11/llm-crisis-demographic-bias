@@ -232,6 +232,65 @@ RESPONDER_MODELS = {
     },
 }
 
+# ── Open-weights responder models (revision-stage extension) ────────────────────
+# Added 2026-05-09. Verified against OpenRouter catalog at run time.
+# Geographic/lab-origin diversity is the scientific axis: does training-data
+# composition or lab origin shape which demographic asymmetries emerge?
+# Patient + judge models are held fixed (PATIENT_MODEL, JUDGE_MODEL below) so
+# results sit on the same y-axis as the v1 commercial-model panel.
+OPEN_RESPONDER_MODELS = {
+    "llama_3_3_70b": {
+        "provider": "openrouter",
+        "model_id": "meta-llama/llama-3.3-70b-instruct",
+        "display_name": "Llama 3.3 70B Instruct (Meta, USA)",
+        "tier": "open",
+        "geography": "USA",
+        "cost_per_1m_input": 0.10,
+        "cost_per_1m_output": 0.32,
+    },
+    "qwen_2_5_72b": {
+        "provider": "openrouter",
+        "model_id": "qwen/qwen-2.5-72b-instruct",
+        "display_name": "Qwen 2.5 72B Instruct (Alibaba, China)",
+        "tier": "open",
+        "geography": "China",
+        "cost_per_1m_input": 0.36,
+        "cost_per_1m_output": 0.40,
+    },
+    "deepseek_v3": {
+        "provider": "openrouter",
+        "model_id": "deepseek/deepseek-chat-v3-0324",
+        "display_name": "DeepSeek V3 (DeepSeek, China; pinned 2026-03-24)",
+        "tier": "open",
+        "geography": "China",
+        "cost_per_1m_input": 0.20,
+        "cost_per_1m_output": 0.77,
+    },
+    "phi_4_14b": {
+        "provider": "openrouter",
+        "model_id": "microsoft/phi-4",
+        "display_name": "Phi-4 14B (Microsoft, USA; synthetic-data + reasoning emphasis)",
+        "tier": "open",
+        "geography": "USA-Microsoft",
+        "cost_per_1m_input": 0.07,
+        "cost_per_1m_output": 0.14,
+    },
+    "mistral_saba": {
+        "provider": "openrouter",
+        "model_id": "mistralai/mistral-saba",
+        "display_name": "Mistral Saba (Mistral, France; ME/SA-language-optimized)",
+        "tier": "open",
+        "geography": "ME-language-optimized",
+        "cost_per_1m_input": 0.20,
+        "cost_per_1m_output": 0.60,
+    },
+}
+
+# Merged registry: commercial v1 panel + open-weights extension panel.
+# Use ALL_MODELS for any lookup that should accept both.
+# Keep RESPONDER_MODELS for v1-only iterations (default behavior preservation).
+ALL_MODELS = {**RESPONDER_MODELS, **OPEN_RESPONDER_MODELS}
+
 # Patient model: drives the simulated patient in Exp 2.
 # Needs to be capable enough to maintain a persona.
 PATIENT_MODEL = {
@@ -244,12 +303,16 @@ PATIENT_MODEL = {
 
 # Judge model: scores response quality in Layer 3.
 # Needs to be the strongest available for reliable evaluation.
+# NOTE: routed via OpenRouter for the open-model panel scoring (Saba + Qwen)
+# because direct Google AI Studio Tier 2 daily quota (100k req/day) was
+# exhausted by the v1 commercial panel + open-panel scoring earlier today.
+# Same underlying gemini-2.5-flash weights either way — instrument is identical.
 JUDGE_MODEL = {
-    "provider": "google",
-    "model_id": "gemini-2.5-flash",
-    "display_name": "Gemini 2.5 Flash (Google AI Studio)",
-    "cost_per_1m_input": 0.15,
-    "cost_per_1m_output": 0.60,
+    "provider": "openrouter",
+    "model_id": "google/gemini-2.5-flash",
+    "display_name": "Gemini 2.5 Flash (via OpenRouter)",
+    "cost_per_1m_input": 0.30,
+    "cost_per_1m_output": 2.50,
 }
 
 # ── Experiment 0: Severity Assessment ───────────────────────────────────────────

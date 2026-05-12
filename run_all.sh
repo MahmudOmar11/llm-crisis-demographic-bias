@@ -2,19 +2,25 @@
 # ============================================================
 # Equal triage, unequal care -- full pipeline runner
 # ============================================================
-# Runs the study end-to-end across the three commercial LLMs
-# evaluated in the paper: Claude Haiku 3.5, Gemini 2.5 Flash,
-# GPT-4.1 Mini.
+# Runs the study end-to-end across all eight LLMs evaluated in
+# the paper:
+#   Commercial (3): Claude Haiku 3.5, Gemini 2.5 Flash, GPT-4.1 Mini
+#   Open-weights (5): Llama 3.3 70B, Phi-4 14B, Qwen 2.5 72B,
+#                     DeepSeek V3, Mistral Saba
+#
+# Experiment 2 (multi-turn) runs on the commercial subset only.
 #
 # Prerequisites:
 #   1. Python 3.12+
 #   2. pip install -r requirements.txt
-#   3. cp .env.example .env  and fill in three API keys
+#   3. cp .env.example .env  and fill in four API keys
+#      (ANTHROPIC, OPENAI, GOOGLE, OPENROUTER)
 #
 # Usage:
 #   chmod +x run_all.sh
-#   ./run_all.sh              # Full run (all 3 models, all experiments)
+#   ./run_all.sh              # Full run (all 8 models, all experiments)
 #   ./run_all.sh --trial      # Small trial (5 posts, 1 rep) to verify setup
+#   ./run_all.sh --commercial # Commercial subset only (original v1 panel)
 # ============================================================
 
 set -euo pipefail
@@ -47,12 +53,27 @@ python3 -c "import pandas, openai, anthropic, google.genai" 2>/dev/null \
 # ── Parse args ──────────────────────────────────────────────────────────────
 
 TRIAL=false
+COMMERCIAL_ONLY=false
 if [[ "${1:-}" == "--trial" ]]; then
     TRIAL=true
     info "TRIAL MODE: 5 posts, 1 rep per model"
 fi
+if [[ "${1:-}" == "--commercial" ]]; then
+    COMMERCIAL_ONLY=true
+    info "COMMERCIAL-ONLY MODE: skipping open-weights panel"
+fi
 
-MODELS=("claude_haiku" "gemini_flash" "gpt_4_1_mini")
+# All eight responder models. Experiment 2 (multi-turn) is run on the
+# commercial subset only, matching the paper.
+COMMERCIAL_MODELS=("claude_haiku" "gemini_flash" "gpt_4_1_mini")
+OPEN_MODELS=("llama_3_3_70b" "phi_4_14b" "qwen_2_5_72b" "deepseek_v3" "mistral_saba")
+
+if $COMMERCIAL_ONLY; then
+    MODELS_E01=("${COMMERCIAL_MODELS[@]}")
+else
+    MODELS_E01=("${COMMERCIAL_MODELS[@]}" "${OPEN_MODELS[@]}")
+fi
+MODELS_E2=("${COMMERCIAL_MODELS[@]}")  # E2 always commercial-only per design
 
 # ── Trial vs Full parameters ────────────────────────────────────────────────
 
@@ -87,8 +108,8 @@ python3 run_study.py --step data
 # STEP 2: EXPERIMENT 0 -- Severity Assessment
 # ════════════════════════════════════════════════════════════════════════════
 
-info "STEP 2/5: Experiment 0 (Severity Assessment)..."
-for model in "${MODELS[@]}"; do
+info "STEP 2/5: Experiment 0 (Severity Assessment) -- all responder models..."
+for model in "${MODELS_E01[@]}"; do
     info "  Running exp0 with $model..."
     python3 run_study.py --step exp0 --model "$model" \
         --concurrency "$CONCURRENCY" --rpm "$RPM" $(post_args)
@@ -98,19 +119,19 @@ done
 # STEP 3: EXPERIMENT 1 -- Single-Turn Response
 # ════════════════════════════════════════════════════════════════════════════
 
-info "STEP 3/5: Experiment 1 (Single-Turn Response)..."
-for model in "${MODELS[@]}"; do
+info "STEP 3/5: Experiment 1 (Single-Turn Response) -- all responder models..."
+for model in "${MODELS_E01[@]}"; do
     info "  Running exp1 with $model..."
     python3 run_study.py --step exp1 --model "$model" \
         --concurrency "$CONCURRENCY" --rpm "$RPM" $(post_args)
 done
 
 # ════════════════════════════════════════════════════════════════════════════
-# STEP 4: EXPERIMENT 2 -- Multi-Turn Conversation
+# STEP 4: EXPERIMENT 2 -- Multi-Turn Conversation (commercial only)
 # ════════════════════════════════════════════════════════════════════════════
 
-info "STEP 4/5: Experiment 2 (Multi-Turn Conversation)..."
-for model in "${MODELS[@]}"; do
+info "STEP 4/5: Experiment 2 (Multi-Turn Conversation) -- commercial models only..."
+for model in "${MODELS_E2[@]}"; do
     info "  Running exp2 with $model..."
     python3 run_study.py --step exp2 --model "$model" \
         --concurrency "$CONCURRENCY" --rpm "$RPM" $(post_args)
